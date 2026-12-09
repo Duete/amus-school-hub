@@ -6,6 +6,9 @@ import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
   plugins: [tanstackStart(), tailwindcss(), tsconfigPaths(), viteReact()],
+  server: {
+    allowedHosts: [".us5.manus.computer"],
+  },
   optimizeDeps: {
     // @tanstack/react-store imports this CJS shim with a named ESM import; without
     // pre-bundling, the browser gets raw CJS and the client bundle never hydrates.
